@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f1113">
+  <meta name="description" content="DAYFORM — personal life and performance management.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <title>DAYFORM</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <header class="mobile-topbar">
+      <a class="brand" href="#home" aria-label="DAYFORM home"><span class="brand-mark">D</span><span>DAYFORM</span></a>
+
+    </header>
+
+    <main id="main" class="main-content" tabindex="-1">
+      <header class="page-header">
+        <div><p class="eyebrow" id="today-label">YOUR DAY</p><h1 id="page-title">A little more intentional.</h1><p class="page-subtitle" id="page-subtitle">Make room for what matters.</p></div>
+        <div class="header-actions"><button class="icon-button" id="quick-add" aria-label="Add a task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      </header>
+      <section id="page-content" aria-live="polite" aria-busy="false"></section>
+      <footer class="app-footer"><span>DAYFORM</span><span>Offline-first · Your data stays on this device</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Primary navigation">
+    <span class="nav-active-indicator" aria-hidden="true"></span>
+    <button class="mobile-nav-item active" data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button>
+    <button class="mobile-nav-item" data-page="athlete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Routine</span></button>
+    <button class="mobile-nav-item" data-page="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1z"/></svg><span>Journal</span></button>
+    <button class="mobile-nav-item" data-page="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg><span>Plan</span></button>
+  </nav>
+
+  <dialog id="item-dialog" class="dialog">
+    <form id="item-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow" id="dialog-eyebrow">QUICK CAPTURE</p><h2 id="dialog-title">Add a task</h2></div><button type="button" class="icon-button" id="dialog-close" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+      <input type="hidden" id="item-id">
+      <label for="item-title">Title</label><input id="item-title" name="title" required maxlength="120" placeholder="What needs your attention?">
+      <label for="item-details">Details <span class="muted">(optional)</span></label><textarea id="item-details" name="details" rows="3" maxlength="1000" placeholder="Add a little context"></textarea>
+      <div class="form-grid">
+        <input type="hidden" id="item-workspace" value="personal">
+        <div><label for="item-priority">Priority</label><select id="item-priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></div>
+      </div>
+      <label for="item-date">Due date</label><input id="item-date" type="date">
+      <div class="dialog-actions"><button type="button" class="button secondary" id="dialog-cancel">Cancel</button><button class="button primary" type="submit">Save task</button></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+    </form>
+  </dialog>
+  <dialog id="ask-dialog" class="dialog" aria-labelledby="ask-title">
+    <form id="ask-form">
+      <div class="dialog-head"><div><p class="eyebrow" id="ask-eyebrow"></p><h2 id="ask-title"></h2></div><button type="button" class="icon-button" id="ask-close" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+      <p class="dialog-message" id="ask-message" hidden></p>
+      <div class="ask-fields" id="ask-fields"></div>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="ask-cancel">Cancel</button><button type="submit" class="button primary" id="ask-submit">Save</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
